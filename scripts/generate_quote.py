@@ -82,7 +82,7 @@ def call_claude(prompt):
         max_tokens=500,
         messages=[{"role": "user", "content": prompt}],
     )
-    return message.content[0].text.strip()
+    return message.content[-1].text.strip()
 
 
 def parse_response(text, categories):
