@@ -79,10 +79,11 @@ def call_claude(prompt):
     client = anthropic.Anthropic(api_key=api_key)
     message = client.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=500,
+        max_tokens=2048,
+        thinking={"type": "between_tools"},
         messages=[{"role": "user", "content": prompt}],
     )
-    return message.content[-1].text.strip()
+    return next((b.text for b in message.content if getattr(b, "type", None) == "text"), "").strip()
 
 
 def parse_response(text, categories):
