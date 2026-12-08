@@ -78,7 +78,7 @@ def call_claude(prompt):
 
     client = anthropic.Anthropic(api_key=api_key)
     message = client.messages.create(
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
         max_tokens=500,
         messages=[{"role": "user", "content": prompt}],
     )
